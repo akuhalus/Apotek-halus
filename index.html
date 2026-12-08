@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APOTEK HALUSAN — Farmasi & Solusi Kesehatan</title>
+  <title>APOTEK HALUSAN — Farmasi & Solusi Kesehatan TERPERCAYA</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Ganti ke https://app.midtrans.com/snap/snap.js saat Production -->
   <script
@@ -19,7 +19,7 @@
       <div class="flex items-center gap-2.5 min-w-0">
         <!-- Emblem Logo SVG -->
         <div class="w-10 h-10 rounded-full bg-white border-2 border-[#b98a3b] flex items-center justify-center shrink-0 shadow-sm">
-          <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 64 64" class="w-7 h-7 pointer-events-none" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="32" cy="32" r="28" stroke="#09452d" stroke-width="2.5" />
             <path d="M18 22H24V16H30V22H36V28H30V34H24V28H18V22Z" fill="#09452d" />
             <path d="M39 18H47V22L44 26V44C44 47.3 41.3 50 38 50H32C28.7 50 26 47.3 26 44V38" stroke="#09452d" stroke-width="2.6" stroke-linecap="round" />
@@ -31,21 +31,23 @@
             APOTEK HALUSAN
           </h1>
           <p class="text-[10px] sm:text-[11px] text-[#9a6f26] font-semibold truncate">
-            Farmasi &amp; Solusi Kesehatan
+            Farmasi &amp; Solusi Kesehatan Terpecaya
           </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
+      <div class="flex items-center gap-1.5 shrink-0 relative z-10">
         <button
-          onclick="openAdmin()"
-          class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold border border-[#b98a3b]/50 text-[#8d6522] hover:bg-[#fbf6ec] transition whitespace-nowrap"
+          id="btnOpenAdmin"
+          type="button"
+          class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold border border-[#b98a3b]/50 text-[#8d6522] bg-white hover:bg-[#fbf6ec] transition whitespace-nowrap cursor-pointer"
         >
           Stok
         </button>
         <button
-          onclick="toggleCart(true)"
-          class="px-3 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-[#09452d] text-[#f7f3e8] hover:bg-[#073623] transition whitespace-nowrap"
+          id="btnOpenCart"
+          type="button"
+          class="px-3 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-[#09452d] text-[#f7f3e8] hover:bg-[#073623] transition whitespace-nowrap cursor-pointer"
         >
           Keranjang (<span id="cartCount">0</span>)
         </button>
@@ -60,7 +62,7 @@
       <div class="flex justify-center mb-4">
         <div class="w-24 h-24 rounded-full bg-white border-2 border-[#09452d] p-1.5 shadow-md flex items-center justify-center">
           <div class="w-full h-full rounded-full border border-[#b98a3b] flex flex-col items-center justify-center px-1">
-            <svg viewBox="0 0 64 64" class="w-9 h-9 mb-0.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 64 64" class="w-9 h-9 mb-0.5 pointer-events-none" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M13 18H19V12H25V18H31V24H25V30H19V24H13V18Z" fill="#09452d" />
               <path d="M38 14H48V18L44 23V43C44 46.9 40.9 50 37 50H31C27.1 50 24 46.9 24 43V36" stroke="#09452d" stroke-width="2.6" stroke-linecap="round" />
               <path d="M27 42C32 36 41 35 44 40C40 46 32 47 27 42Z" fill="#b98a3b" />
@@ -75,20 +77,19 @@
       </div>
 
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#b98a3b]/40 bg-[#fbf6ec] text-[#8d6522] text-[11px] font-semibold tracking-wider uppercase mb-3">
-        Farmasi &amp; Solusi Kesehatan
+        Farmasi &amp; Solusi Kesehatan Terpercaya 
       </div>
       <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#09452d] mb-2">
-        Pesan Obat, Vitamin &amp; Kebutuhan Medis
+        Pesan Obat, Vitamin &amp;
       </h2>
       <p class="text-xs sm:text-sm text-[#355246] max-w-2xl mx-auto mb-6">
-        Temukan obat harian, suplemen imun, dan perlengkapan kesehatan dengan proses praktis dan respons cepat.
+        Temukan obat kebutuhan dengan info stok transparan dan proses cepat.
       </p>
 
       <div class="max-w-xl mx-auto mb-5">
         <input
           id="searchInput"
           type="text"
-          oninput="renderProducts()"
           placeholder="Cari nama obat, vitamin, atau kategori..."
           class="w-full px-4 py-3 rounded-xl bg-white border border-[#09452d]/25 text-[#093523] placeholder-[#688075] text-sm shadow-sm focus:outline-none focus:border-[#b98a3b]"
         />
@@ -99,7 +100,7 @@
         <div class="rounded-[15px] bg-white px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
           <div class="flex items-center gap-3">
             <div class="relative w-10 h-10 rounded-xl bg-[#fbf6ec] border border-[#b98a3b]/45 flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 24 24" class="w-5 h-5 text-[#09452d]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" class="w-5 h-5 text-[#09452d] pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 <path d="M8 10h8" />
                 <path d="M8 14h5" />
@@ -130,7 +131,10 @@
 
   <!-- Katalog -->
   <main class="max-w-6xl w-full mx-auto px-4 py-8 flex-1">
-    <div id="categoryBar" class="flex flex-wrap gap-2 mb-6"></div>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+      <div id="categoryBar" class="flex flex-wrap gap-2"></div>
+      <div id="stockSummary" class="text-xs font-semibold text-[#355246] bg-white px-3.5 py-2 rounded-xl border border-[#09452d]/15 shadow-sm"></div>
+    </div>
     <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </main>
 
@@ -157,7 +161,7 @@
     aria-label="HUBUNGI CS"
     class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#09452d] text-[#f7f3e8] border-2 border-[#b98a3b] shadow-xl hover:bg-[#073623] hover:scale-[1.02] transition"
   >
-    <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#e5be73]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#e5be73] pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
     </svg>
     <span class="text-xs font-extrabold tracking-wider">HUBUNGI CS</span>
@@ -168,7 +172,7 @@
     <div class="w-full max-w-md bg-[#f8faf8] border-l border-[#09452d]/20 h-full flex flex-col">
       <div class="p-4 border-b border-[#09452d]/15 bg-white flex items-center justify-between">
         <h3 class="font-serif font-bold text-[#09452d]">Keranjang Belanja</h3>
-        <button onclick="toggleCart(false)" class="px-2.5 py-1 rounded bg-[#eef3ef] text-xs font-semibold text-[#09452d]">
+        <button id="btnCloseCart" type="button" class="px-2.5 py-1 rounded bg-[#eef3ef] text-xs font-semibold text-[#09452d] cursor-pointer">
           Tutup
         </button>
       </div>
@@ -176,9 +180,8 @@
       <div id="cartList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
 
       <div class="p-4 border-t border-[#09452d]/15 bg-white space-y-2.5">
-        <input id="custName" type="text" placeholder="Nama Lengkap Penerima *" class="w-full px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]" />
-        <input id="custPhone" type="tel" placeholder="No. HP Penerima *" class="w-full px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]" />
-        <textarea id="custAddress" rows="2" placeholder="Alamat Pengiriman Lengkap *" class="w-full px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]"></textarea>
+        
+        <textarea id="custAddress" rows="2" placeholder="DOMISILI *" class="w-full px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]"></textarea>
 
         <div class="flex items-center justify-between pt-2 border-t border-[#09452d]/15 font-bold text-sm">
           <span class="text-[#093523]">Total Pembayaran</span>
@@ -187,10 +190,10 @@
 
         <button
           id="payButton"
-          onclick="payWithMidtrans()"
-          class="w-full py-3 rounded-xl font-bold text-xs sm:text-sm bg-[#09452d] text-[#f7f3e8] hover:bg-[#073623] transition"
+          type="button"
+          class="w-full py-3 rounded-xl font-bold text-xs sm:text-sm bg-[#09452d] text-[#f7f3e8] hover:bg-[#073623] transition cursor-pointer"
         >
-          Bayar via Midtrans
+          Bayar Langsung 
         </button>
 
         <a
@@ -208,21 +211,23 @@
   <!-- Modal Kelola Produk & Stok -->
   <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/55 flex items-center justify-center p-4">
     <div class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#f8faf8] border border-[#09452d]/20 shadow-xl">
-      <div class="p-4 border-b border-[#09452d]/15 flex items-center justify-between sticky top-0 bg-white">
-        <h3 class="font-serif font-bold text-[#09452d]">Kelola Produk &amp; Stok</h3>
-        <button onclick="closeAdmin()" class="px-3 py-1 rounded bg-[#eef3ef] text-xs font-semibold text-[#09452d]">Tutup</button>
+      <div class="p-4 border-b border-[#09452d]/15 flex items-center justify-between sticky top-0 bg-white z-10">
+        <h3 class="font-serif font-bold text-[#09452d]">Kelola Produk &amp; ADMIN</h3>
+        <button id="btnCloseAdmin" type="button" class="px-3 py-1 rounded bg-[#eef3ef] text-xs font-semibold text-[#09452d] cursor-pointer">
+          Tutup
+        </button>
       </div>
 
       <div id="pinGate" class="p-6 max-w-sm mx-auto text-center space-y-3">
         <p class="text-xs text-[#3f5c50]">Masukkan PIN Pemilik Toko (Default: 1234)</p>
         <input id="pinInput" type="password" placeholder="PIN" class="w-full px-3 py-2 rounded-lg bg-white border border-[#09452d]/25 text-center text-sm text-[#093523]" />
-        <button onclick="checkPin()" class="w-full py-2.5 rounded-lg font-bold text-xs bg-[#09452d] text-[#f7f3e8]">
+        <button id="btnCheckPin" type="button" class="w-full py-2.5 rounded-lg font-bold text-xs bg-[#09452d] text-[#f7f3e8] cursor-pointer">
           Buka Panel
         </button>
       </div>
 
       <div id="adminPanel" class="hidden p-5 space-y-6">
-        <form onsubmit="addProduct(event)" class="p-4 rounded-xl bg-white border border-[#09452d]/15 space-y-3">
+        <form id="addProductForm" class="p-4 rounded-xl bg-white border border-[#09452d]/15 space-y-3">
           <h4 class="font-bold text-xs uppercase tracking-wider text-[#9a6f26]">+ Tambah Produk Baru</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input id="pName" required placeholder="Nama Obat / Vitamin" class="px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]" />
@@ -231,9 +236,14 @@
             <input id="pStock" required type="number" min="0" placeholder="Stok Awal" class="px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]" />
           </div>
           <input id="pDesc" placeholder="Deskripsi singkat / aturan pakai" class="w-full px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]" />
-          <button type="submit" class="px-4 py-2 rounded-lg bg-[#09452d] text-[#f7f3e8] font-bold text-xs">
-            Simpan Produk
-          </button>
+          <div class="flex flex-wrap gap-2">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[#09452d] text-[#f7f3e8] font-bold text-xs cursor-pointer">
+              Simpan Produk
+            </button>
+            <button id="btnResetCatalog" type="button" class="px-3 py-2 rounded-lg bg-[#fbf6ec] text-[#8d6522] border border-[#b98a3b]/40 font-semibold text-xs cursor-pointer">
+              Reset Katalog Awal
+            </button>
+          </div>
         </form>
 
         <div class="space-y-2">
@@ -245,87 +255,149 @@
   </div>
 
   <script>
-    const initialProducts = [
-      { id: 1, name: 'Paracetamol 500mg (10 Tablet)', category: 'Obat Demam', price: 8500, stock: 40, desc: 'Meredakan demam dan nyeri ringan.' },
-      { id: 2, name: 'Vitamin C + Zinc (30 Kapsul)', category: 'Vitamin & Imun', price: 42000, stock: 25, desc: 'Membantu menjaga daya tahan tubuh.' },
-      { id: 3, name: 'Sirup Batuk & Tenggorokan 100ml', category: 'Batuk & Flu', price: 24000, stock: 18, desc: 'Meredakan batuk dan rasa tidak nyaman.' },
-      { id: 4, name: 'Antasida Suspensi 60ml', category: 'Pencernaan', price: 14500, stock: 30, desc: 'Meredakan gejala maag dan asam lambung.' }
+    const INITIAL_PRODUCTS = [
+      { id: 1, name: 'Dumolid (10 Tablet)', category: 'Obat Demam', price: 8500, stock: 40, desc: 'Meredakan demam dan nyeri ringan.' },
+      { id: 2, name: 'CAMLET 1MG (10 Tablet)', category: 'Vitamin & Imun', price: 42000, stock: 25, desc: 'Membantu menjaga daya tahan tubuh.' },
+      { id: 3, name: 'RIKLONA (10 Tablet)', category: 'Batuk & Flu', price: 24000, stock: 18, desc: 'Meredakan batuk dan rasa tidak nyaman.' },
+      { id: 4, name: 'MERLOPAM (10 Tablet)', category: 'Pencernaan', price: 14500, stock: 30, desc: 'Meredakan gejala maag dan asam lambung.' },
+      { id: 5, name: 'ZOLASTIN (10 Tablet)', category: 'Perawatan Tubuh', price: 19500, stock: 22, desc: 'Memberikan rasa hangat dan nyaman.' }
     ];
 
-    let products = JSON.parse(localStorage.getItem('halusan_gh_products')) || initialProducts;
+    function loadInitialProducts() {
+      try {
+        const raw = localStorage.getItem('halusan_gh_products');
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      } catch (err) {
+        console.warn('Fallback ke katalog awal:', err);
+      }
+      return INITIAL_PRODUCTS.map(item => ({ ...item }));
+    }
+
+    let products = loadInitialProducts();
     let cart = [];
     let activeCategory = 'Semua';
 
     const rupiah = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
-    function persist() {
-      localStorage.setItem('halusan_gh_products', JSON.stringify(products));
+    function saveStorage() {
+      try {
+        localStorage.setItem('halusan_gh_products', JSON.stringify(products));
+      } catch (err) {
+        console.warn('Gagal menyimpan ke localStorage:', err);
+      }
+    }
+
+    function renderAll() {
+      saveStorage();
       renderCategories();
       renderProducts();
       renderAdminList();
+      renderCart();
     }
 
     function renderCategories() {
-      const cats = ['Semua', ...new Set(products.map(p => p.category))];
-      document.getElementById('categoryBar').innerHTML = cats.map(c => `
-        <button
-          onclick="activeCategory='${c}'; renderCategories(); renderProducts();"
-          class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
-            activeCategory === c
-              ? 'bg-[#09452d] text-[#f7f3e8] border-[#09452d]'
-              : 'bg-white text-[#093523] border-[#09452d]/20 hover:border-[#b98a3b]'
-          }"
-        >${c}</button>
-      `).join('');
+      const bar = document.getElementById('categoryBar');
+      if (!bar) return;
+      const cats = ['Semua', ...new Set(products.map(p => p.category).filter(Boolean))];
+      if (!cats.includes(activeCategory)) activeCategory = 'Semua';
+
+      bar.innerHTML = '';
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat;
+        btn.className = `px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+          activeCategory === cat
+            ? 'bg-[#09452d] text-[#f7f3e8] border-[#09452d]'
+            : 'bg-white text-[#093523] border-[#09452d]/20 hover:border-[#b98a3b]'
+        }`;
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderCategories();
+          renderProducts();
+        });
+        bar.appendChild(btn);
+      });
     }
 
     function renderProducts() {
-      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const grid = document.getElementById('productGrid');
+      const summary = document.getElementById('stockSummary');
+      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+
       const items = products.filter(p => {
         const okCat = activeCategory === 'Semua' || p.category === activeCategory;
-        const okQ = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        const okQ =
+          !q ||
+          String(p.name || '').toLowerCase().includes(q) ||
+          String(p.category || '').toLowerCase().includes(q) ||
+          String(p.desc || '').toLowerCase().includes(q);
         return okCat && okQ;
       });
 
-      document.getElementById('productGrid').innerHTML = items.map(p => `
-        <div class="rounded-2xl bg-white border border-[#09452d]/15 p-5 flex flex-col justify-between shadow-sm hover:border-[#b98a3b]/60 transition">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#fbf6ec] text-[#8d6522] font-semibold border border-[#b98a3b]/35">
-                ${p.category}
-              </span>
-              <span class="text-xs ${p.stock > 0 ? 'text-[#3f5c50] font-medium' : 'text-rose-600 font-bold'}">
-                ${p.stock > 0 ? 'Stok: ' + p.stock : 'Habis'}
-              </span>
+      const totalUnits = items.reduce((sum, item) => sum + Math.max(0, Number(item.stock || 0)), 0);
+      if (summary) {
+        summary.innerHTML =
+          `Menampilkan <span class="text-[#09452d] font-bold">${items.length}</span> produk • Total Stok: <span class="text-[#9a6f26] font-bold">${totalUnits}</span> unit`;
+      }
+
+      if (!grid) return;
+      if (!items.length) {
+        grid.innerHTML =
+          '<div class="col-span-full rounded-2xl bg-white border border-[#09452d]/15 p-8 text-center text-xs text-[#4b675b]">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(p => {
+        const stockNum = Math.max(0, Number(p.stock || 0));
+        return `
+          <div class="rounded-2xl bg-white border border-[#09452d]/15 p-5 flex flex-col justify-between shadow-sm hover:border-[#b98a3b]/60 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#fbf6ec] text-[#8d6522] font-semibold border border-[#b98a3b]/35">
+                  ${p.category}
+                </span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${
+                  stockNum > 0
+                    ? 'bg-emerald-50 text-[#09452d] border border-[#09452d]/20'
+                    : 'bg-rose-50 text-rose-700 border border-rose-200'
+                }">
+                  ${stockNum > 0 ? 'Sisa Stok: ' + stockNum + ' unit' : 'Stok Habis'}
+                </span>
+              </div>
+              <h3 class="font-bold text-base text-[#093523] mb-1">${p.name}</h3>
+              <p class="text-xs text-[#4b675b] mb-4">${p.desc || ''}</p>
             </div>
-            <h3 class="font-bold text-base text-[#093523] mb-1">${p.name}</h3>
-            <p class="text-xs text-[#4b675b] mb-4">${p.desc || ''}</p>
+            <div class="flex items-center justify-between pt-3 border-t border-[#09452d]/10">
+              <span class="font-bold text-[#9a6f26]">${rupiah(p.price)}</span>
+              <button
+                type="button"
+                onclick="addToCart(${p.id})"
+                ${stockNum <= 0 ? 'disabled' : ''}
+                class="px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
+                  stockNum > 0
+                    ? 'bg-[#09452d] text-[#f7f3e8] hover:bg-[#073623]'
+                    : 'bg-[#eef3ef] text-[#9ab0a6] cursor-not-allowed'
+                }"
+              >+ Keranjang</button>
+            </div>
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-[#09452d]/10">
-            <span class="font-bold text-[#9a6f26]">${rupiah(p.price)}</span>
-            <button
-              onclick="addToCart(${p.id})"
-              ${p.stock <= 0 ? 'disabled' : ''}
-              class="px-3.5 py-2 rounded-xl text-xs font-bold ${
-                p.stock > 0
-                  ? 'bg-[#09452d] text-[#f7f3e8] hover:bg-[#073623]'
-                  : 'bg-[#eef3ef] text-[#9ab0a6] cursor-not-allowed'
-              }"
-            >+ Keranjang</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function addToCart(id) {
       const prod = products.find(p => p.id === id);
-      if (!prod || prod.stock <= 0) return;
+      if (!prod || Number(prod.stock || 0) <= 0) return;
       const found = cart.find(i => i.id === id);
       if (found) {
-        if (found.qty < prod.stock) found.qty += 1;
+        if (found.qty < Number(prod.stock)) found.qty += 1;
         else return alert('Melebihi stok tersedia.');
       } else {
-        cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+        cart.push({ id: prod.id, name: prod.name, price: Number(prod.price || 0), qty: 1 });
       }
       renderCart();
     }
@@ -336,15 +408,15 @@
       if (!item) return;
       item.qty += delta;
       if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
-      else if (prod && item.qty > prod.stock) item.qty = prod.stock;
+      else if (prod && item.qty > Number(prod.stock || 0)) item.qty = Number(prod.stock || 0);
       renderCart();
     }
 
     function renderCart() {
       const qtyTotal = cart.reduce((s, i) => s + i.qty, 0);
       const priceTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById('cartCount').innerText = qtyTotal;
-      document.getElementById('cartTotal').innerText = rupiah(priceTotal);
+      document.getElementById('cartCount').textContent = qtyTotal;
+      document.getElementById('cartTotal').textContent = rupiah(priceTotal);
 
       const el = document.getElementById('cartList');
       if (!cart.length) {
@@ -359,9 +431,9 @@
             <p class="text-xs text-[#9a6f26] font-semibold">${rupiah(i.price * i.qty)}</p>
           </div>
           <div class="flex items-center gap-1.5">
-            <button onclick="changeQty(${i.id}, -1)" class="w-7 h-7 rounded bg-[#eef3ef] text-[#093523] text-xs font-bold">-</button>
+            <button type="button" onclick="changeQty(${i.id}, -1)" class="w-7 h-7 rounded bg-[#eef3ef] text-[#093523] text-xs font-bold cursor-pointer">-</button>
             <span class="text-xs font-bold w-5 text-center text-[#093523]">${i.qty}</span>
-            <button onclick="changeQty(${i.id}, 1)" class="w-7 h-7 rounded bg-[#eef3ef] text-[#093523] text-xs font-bold">+</button>
+            <button type="button" onclick="changeQty(${i.id}, 1)" class="w-7 h-7 rounded bg-[#eef3ef] text-[#093523] text-xs font-bold cursor-pointer">+</button>
           </div>
         </div>
       `).join('');
@@ -371,7 +443,7 @@
       document.getElementById('cartDrawer').classList.toggle('hidden', !open);
     }
 
-    async function payWithMidtrans() {
+    function payWithMidtrans() {
       if (!cart.length) return alert('Keranjang masih kosong.');
       const customerName = document.getElementById('custName').value.trim();
       const customerPhone = document.getElementById('custPhone').value.trim();
@@ -395,4 +467,117 @@
     }
 
     function openAdmin() {
-      document.getElew
+      const modal = document.getElementById('adminModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      const pinInput = document.getElementById('pinInput');
+      if (pinInput) {
+        pinInput.value = '';
+        setTimeout(() => pinInput.focus(), 50);
+      }
+    }
+
+    function closeAdmin() {
+      const modal = document.getElementById('adminModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function checkPin() {
+      const val = (document.getElementById('pinInput')?.value || '').trim();
+      if (val === '1234') {
+        document.getElementById('pinGate').classList.add('hidden');
+        document.getElementById('adminPanel').classList.remove('hidden');
+        renderAdminList();
+      } else {
+        alert('PIN salah. Gunakan PIN: 1234');
+      }
+    }
+
+    function addProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById('pName').value.trim();
+      const category = document.getElementById('pCat').value.trim();
+      const price = Number(document.getElementById('pPrice').value);
+      const stock = Math.max(0, Number(document.getElementById('pStock').value));
+      const desc = document.getElementById('pDesc').value.trim();
+      if (!name || !category || !price) return;
+
+      products.unshift({
+        id: Date.now(),
+        name,
+        category,
+        price,
+        stock,
+        desc
+      });
+      renderAll();
+      e.target.reset();
+    }
+
+    function updateStockVal(id, val) {
+      const prod = products.find(p => p.id === id);
+      if (prod) {
+        prod.stock = Math.max(0, Number(val || 0));
+        renderAll();
+      }
+    }
+
+    function removeProduct(id) {
+      products = products.filter(p => p.id !== id);
+      renderAll();
+    }
+
+    function renderAdminList() {
+      const listEl = document.getElementById('adminList');
+      if (!listEl) return;
+      if (!products.length) {
+        listEl.innerHTML = '<p class="text-xs text-[#4b675b]">Belum ada produk terdaftar.</p>';
+        return;
+      }
+
+      listEl.innerHTML = products.map(p => `
+        <div class="p-3 rounded-xl bg-white border border-[#09452d]/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <p class="font-bold text-[#093523]">${p.name}</p>
+            <p class="text-[#4b675b]">${p.category} • ${rupiah(p.price)}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              type="number"
+              min="0"
+              value="${Number(p.stock || 0)}"
+              onchange="updateStockVal(${p.id}, this.value)"
+              class="w-16 px-2 py-1 rounded bg-[#f6f8f6] border border-[#09452d]/20 text-center font-bold text-[#9a6f26]"
+            />
+            <button type="button" onclick="removeProduct(${p.id})" class="px-2.5 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 font-semibold cursor-pointer">
+              Hapus
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('btnOpenAdmin')?.addEventListener('click', openAdmin);
+      document.getElementById('btnCloseAdmin')?.addEventListener('click', closeAdmin);
+      document.getElementById('btnCheckPin')?.addEventListener('click', checkPin);
+      document.getElementById('pinInput')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkPin();
+      });
+      document.getElementById('addProductForm')?.addEventListener('submit', addProduct);
+      document.getElementById('btnResetCatalog')?.addEventListener('click', () => {
+        products = INITIAL_PRODUCTS.map(item => ({ ...item }));
+        activeCategory = 'Semua';
+        renderAll();
+      });
+
+      document.getElementById('btnOpenCart')?.addEventListener('click', () => toggleCart(true));
+      document.getElementById('btnCloseCart')?.addEventListener('click', () => toggleCart(false));
+      document.getElementById('payButton')?.addEventListener('click', payWithMidtrans);
+      document.getElementById('searchInput')?.addEventListener('input', renderProducts);
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
