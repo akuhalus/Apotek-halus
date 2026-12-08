@@ -316,3 +316,105 @@
           <div class="flex items-center gap-1.5">
             <button onclick="changeQty(${i.id}, -1)" class="w-7 h-7 rounded bg-[#eef3ef] text-[#094523] text-xs font-bold">-</button>
             <span class="text-xs font-bold w-5 text-center text-[#093523]">${i.qty}</span>
+            <button onclick="changeQty(${i.id}, 1)" class="w-7 h-7 rounded bg-[#eef3ef] text-[#094523] text-xs font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cartDrawer').classList.toggle('hidden', !open);
+    }
+
+    async function payWithMidtrans() {
+      if (!cart.length) return alert('Keranjang masih kosong.');
+      const customerName = document.getElementById('custName').value.trim();
+      const customerPhone = document.getElementById('custPhone').value.trim();
+      const customerAddress = document.getElementById('custAddress').value.trim();
+      if (!customerName || !customerPhone || !customerAddress) {
+        return alert('Lengkapi nama, nomor HP, dan alamat pengiriman.');
+      }
+
+      const orderId = 'HALUSAN-' + Date.now();
+      const grossAmount = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      if (typeof window.snap === 'undefined') {
+        return alert('Snap Midtrans belum termuat. Pastikan Client Key sudah diisi.');
+      }
+
+      alert(
+        'Pesanan ' + orderId + ' siap diproses.\n' +
+        'Total: ' + rupiah(grossAmount) + '\n' +
+        'Untuk bantuan langsung, Anda juga dapat menghubungi admin melalui Zangi.'
+      );
+    }
+
+    function openAdmin() {
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+    function closeAdmin() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+    function checkPin() {
+      if (document.getElementById('pinInput').value === '1234') {
+        document.getElementById('pinGate').classList.add('hidden');
+        document.getElementById('adminPanel').classList.remove('hidden');
+        renderAdminList();
+      } else {
+        alert('PIN salah.');
+      }
+    }
+    function addProduct(e) {
+      e.preventDefault();
+      products.unshift({
+        id: Date.now(),
+        name: document.getElementById('pName').value.trim(),
+        category: document.getElementById('pCat').value.trim(),
+        price: Number(document.getElementById('pPrice').value),
+        stock: Number(document.getElementById('pStock').value),
+        desc: document.getElementById('pDesc').value.trim()
+      });
+      persist();
+      e.target.reset();
+    }
+    function updateStockVal(id, val) {
+      const prod = products.find(p => p.id === id);
+      if (prod) {
+        prod.stock = Math.max(0, Number(val));
+        persist();
+      }
+    }
+    function removeProduct(id) {
+      products = products.filter(p => p.id !== id);
+      persist();
+    }
+    function renderAdminList() {
+      document.getElementById('adminList').innerHTML = products.map(p => `
+        <div class="p-3 rounded-xl bg-white border border-[#09452d]/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <p class="font-bold text-[#093523]">${p.name}</p>
+            <p class="text-[#4b675b]">${p.category} • ${rupiah(p.price)}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              type="number"
+              min="0"
+              value="${p.stock}"
+              onchange="updateStockVal(${p.id}, this.value)"
+              class="w-16 px-2 py-1 rounded bg-[#f6f8f6] border border-[#09452d]/20 text-center font-bold text-[#9a6f26]"
+            />
+            <button onclick="removeProduct(${p.id})" class="px-2.5 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 font-semibold">
+              Hapus
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderCategories();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+  </html>
+
