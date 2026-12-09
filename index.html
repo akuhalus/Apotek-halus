@@ -79,7 +79,7 @@
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#b98a3b]/40 bg-[#fbf6ec] text-[#8d6522] text-[11px] font-semibold tracking-wider uppercase mb-3">
         Apotek Kesehatan Terpercaya
       </div>
-      <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#093523] mb-2">
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#09452d] mb-2">
         Pesan sekarang juga, buka sampe TUTUP
       </h2>
       <p class="text-xs sm:text-sm text-[#355246] max-w-2xl mx-auto mb-6">
@@ -231,7 +231,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input id="pName" required placeholder="Nama Obat / Vitamin" class="px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]" />
             <input id="pCat" required placeholder="Kategori (mis. Vitamin, Obat Demam)" class="px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]" />
-            <input id="pPrice" required type="number" min="0" placeholder="Harga (Rp)" class="px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]" />
+            <input id="pPrice" required type="number" min="100" placeholder="Harga (Rp)" class="px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]" />
             <input id="pStock" required type="number" min="0" placeholder="Stok Awal" class="px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]" />
           </div>
           <input id="pDesc" placeholder="Deskripsi singkat / aturan pakai" class="w-full px-3 py-2 rounded-lg bg-[#f6f8f6] border border-[#09452d]/20 text-xs text-[#093523]" />
@@ -246,8 +246,7 @@
         </form>
 
         <div class="space-y-2">
-          <h4 class="font-bold text-xs uppercase tracking-wider text-[#9a6f26]">Daftar Produk, Edit Harga &amp; Stok</h4>
-          <p class="text-[11px] text-[#4b675b]">Ubah angka Harga atau Stok, lalu klik <strong>Simpan</strong> di samping baris produknya.</p>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-[#9a6f26]">Daftar Produk, Harga &amp; Update Stok</h4>
           <div id="adminList" class="space-y-2"></div>
         </div>
       </div>
@@ -290,10 +289,11 @@
       }
     }
 
-    function renderStorefront() {
+    function renderAll() {
       saveStorage();
       renderCategories();
       renderProducts();
+      renderAdminList();
       renderCart();
     }
 
@@ -402,4 +402,8 @@
     }
 
     function changeQty(id, delta) {
-      const item = cart.find(i
+      const item = cart.find(i => i.id === id);
+      const prod = products.find(p => p.id === id);
+      if (!item) return;
+      item.qty += delta;
+              
