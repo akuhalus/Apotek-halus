@@ -446,7 +446,7 @@
       if (!cart.length) return alert('Keranjang masih kosong.');
       const customerAddress = (document.getElementById('custAddress')?.value || '').trim();
       if (!customerAddress) {
-        return alert('Lengkapi domisili pengiriman terlebih dahulu.');
+        return alert('Lengkapi domisili');
       }
 
       const orderId = 'HALUSAN-' + Date.now();
